@@ -110,6 +110,57 @@ nav a:hover{color:var(--text)}
 .tcard p{color:var(--text-2);margin:0}
 .tactions{display:flex;flex-direction:column;gap:12px}
 .tactions .btn{justify-content:center}
+.tcard.join{grid-template-columns:.85fr 1.15fr;align-items:start}
+@media (max-width:820px){.tcard.join{grid-template-columns:1fr}}
+.tside .btn{margin-top:22px}
+.steps-mini{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.steps-mini li{display:flex;gap:12px;color:var(--text-2);font-size:14.5px;line-height:1.5}
+.steps-mini b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan);font-size:12.5px;font-weight:700}
+/* join form */
+.jform{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.jrow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:520px){.jrow,.apps-pick{grid-template-columns:1fr}.jform{padding:18px}.tcard.join{padding:22px}}
+.jf{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.jf>label,.jf>.lab{font-size:13.5px;font-weight:600;color:var(--text)}
+.jf .opt-t{font-weight:500;color:var(--text-3)}
+.jf input[type=email],.jf input[type=text]{font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%;box-sizing:border-box}
+.jf input::placeholder{color:var(--text-3)}
+.jf input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+.jf .hint{font-size:12.5px;color:var(--text-3);line-height:1.45}
+.jf.bad input[type=email]{border-color:#F28B82}
+.jf .err{display:none;font-size:12.5px;color:#F28B82}
+.jf.bad .err{display:block}
+.apps-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:flex;white-space:nowrap;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;font-size:14.5px;font-weight:500;transition:border-color .15s,background .15s;user-select:none}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick .box{flex:none;width:18px;height:18px;border-radius:6px;border:1.6px solid var(--text-3);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.pick .box svg{width:12px;height:12px;stroke:#15171C;stroke-width:3;fill:none;opacity:0}
+.pick:has(input:checked){border-color:var(--cyan);background:rgba(127,211,245,.07)}
+.pick:has(input:checked) .box{background:var(--cyan);border-color:var(--cyan)}
+.pick:has(input:checked) .box svg{opacity:1}
+.pick:has(input:focus-visible){box-shadow:0 0 0 3px var(--cyan-soft)}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--text-2);line-height:1.5;cursor:pointer;margin:4px 0 18px}
+.consent input{margin:2px 0 0;width:17px;height:17px;accent-color:#7FD3F5;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.jsend{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:600}
+.jsend[disabled]{opacity:.55;cursor:default;transform:none}
+.jmsg{margin:12px 0 0;font-size:13px;color:#F28B82}
+.jmsg:empty{display:none}
+.jnote{margin:14px 0 0;font-size:12.5px;color:var(--text-3);line-height:1.5}
+/* after sending */
+.jdone{display:none}
+.jform.sent .jfields{display:none}
+.jform.sent .jdone{display:block}
+.jdone h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.jdone h3 svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jdone>p{margin:0 0 16px;color:var(--text-2);font-size:14.5px}
+.jdone .acct{color:var(--text);font-weight:600;word-break:break-all}
+.jstep{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.jstep h4{margin:0 0 10px;font-size:15px}
+.jstep ol{margin:0;padding-left:20px;color:var(--text-2);font-size:14px;display:grid;gap:8px}
+.jstep a{color:var(--cyan);font-weight:600}
+.jstep a:hover{text-decoration:underline}
+.jagain{background:none;border:0;color:var(--text-3);font:inherit;font-size:13px;cursor:pointer;padding:4px 0;text-decoration:underline}
 
 /* principles */
 .principles{padding:72px 0;border-top:1px solid var(--line)}
@@ -276,22 +327,67 @@ footer nav a:hover{color:var(--text)}
 
 <section id="testing" class="testing">
   <div class="wrap">
-    <div class="tcard">
-      <div>
+    <div class="tcard join">
+      <div class="tside">
         <div class="k">Early access</div>
         <h2>Try our apps before everyone else</h2>
-        <p>Both apps are in testing on Google Play and coming to everyone soon. Want in early? Email us with the Google account you use on Play and the app you'd like to test, and we'll add you. Follow our Telegram channel for releases and news.</p>
-      </div>
-      <div class="tactions">
-        <a class="btn primary px" data-k="m" data-v="bW9jLmxpYW1nQHN2ZWRtb29yYXJ0bHU=" data-s="I'd like to test UltraROOM apps" data-b="Hi UltraROOM team,%0A%0AI'd like to test: Ultra Notes / Best Scanner (keep the ones you want)%0AMy Google Play account email: %0A%0AThanks!">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-          Ask to join testing
-        </a>
+        <p>Both apps are in testing on Google Play and coming to everyone soon. Tell us which ones you'd like, and you'll be testing in a few minutes.</p>
+        <ol class="steps-mini">
+          <li><b>1</b><span>Send the form with the Google account you use on Play.</span></li>
+          <li><b>2</b><span>Join the app's tester group and accept the Play invite. We'll show you the links.</span></li>
+          <li><b>3</b><span>Install from Google Play. Updates arrive like any other app.</span></li>
+        </ol>
         <a class="btn ghost" href="https://t.me/ultraroomdevs" rel="noopener" target="_blank">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.8 11.6c-.7.3-.7 1.3.1 1.5l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.3l2.6-2.8 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 5.8c.2-.9-.6-1.6-1.4-1.3z"/><path d="m7.6 14.6 10.2-7.2-7.6 8.4"/></svg>
           Updates on Telegram
         </a>
       </div>
+
+      <form class="jform" id="joinForm" novalidate>
+        <div class="jfields">
+          <div class="jf" id="fEmail">
+            <label for="jEmail">Google Play email</label>
+            <input id="jEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required>
+            <span class="hint">The Google account signed in to Play Store on your phone. Invites only work for that account.</span>
+            <span class="err">Enter the email of your Google account.</span>
+          </div>
+          <div class="jf" id="fApps">
+            <span class="lab" id="appsLab">Apps to test</span>
+            <div class="apps-pick" role="group" aria-labelledby="appsLab">
+              <label class="pick"><input type="checkbox" name="app" value="Ultra Notes"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span>Ultra Notes</label>
+              <label class="pick"><input type="checkbox" name="app" value="Best Scanner"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span>Best Scanner</label>
+            </div>
+            <span class="err">Pick at least one app.</span>
+          </div>
+          <div class="jrow">
+            <div class="jf">
+              <label for="jName">Name <span class="opt-t">· optional</span></label>
+              <input id="jName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="What should we call you?">
+            </div>
+            <div class="jf">
+              <label for="jDevice">Phone and Android version <span class="opt-t">· optional</span></label>
+              <input id="jDevice" name="device" type="text" maxlength="80" placeholder="e.g. Pixel 8, Android 16">
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent" id="fConsent"><input type="checkbox" id="jConsent" required><span>I'm 18 or older and agree to UltraROOM using my email only to invite me to testing.</span></label>
+          <button class="btn primary jsend" type="submit" id="jSend">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.8 11.6c-.7.3-.7 1.3.1 1.5l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.3l2.6-2.8 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 5.8c.2-.9-.6-1.6-1.4-1.3z"/></svg>
+            Ask to join testing
+          </button>
+          <p class="jmsg" id="jMsg" role="alert"></p>
+          <p class="jnote">Your email, name and phone model are used only to run app testing and fix bugs on your device. They're never shared or sold, and we delete them when testing ends, or sooner if you ask at <a class="px" data-k="m" data-v="bW9jLmxpYW1nQHN2ZWRtb29yYXJ0bHU=" data-s="Delete my testing sign-up" style="color:var(--text-2);text-decoration:underline">our email</a>.</p>
+        </div>
+
+        <div class="jdone" id="jDone" aria-live="polite">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.6L16 9.6"/></svg>You're on the list</h3>
+          <p>Two quick steps for each app, signed in as <span class="acct" id="jAcct"></span> on Google:</p>
+          <div id="jSteps"></div>
+          <p style="color:var(--text-3);font-size:13px;margin:6px 0 0">Access can take up to a few hours after you join. Stuck? Write to us on <a href="https://t.me/ultraroomdevs" rel="noopener" target="_blank" style="color:var(--cyan)">Telegram</a>.</p>
+          <button type="button" class="jagain" id="jAgain">Sign up another account</button>
+        </div>
+        <noscript><p class="jnote">This form needs JavaScript. You can also email us at ultraroomdevs [at] gmail [dot] com.</p></noscript>
+      </form>
     </div>
   </div>
 </section>
@@ -343,6 +439,81 @@ footer nav a:hover{color:var(--text)}
     } else {
       a.href = v;
     }
+  });
+})();
+
+/* Join testing: our own form, posted in the background to the UltraROOM testing
+   Google Form, whose answers land in a private Google Sheet. The thank-you panel then
+   shows each chosen app's tester group and Play opt-in link. */
+(function () {
+  var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeVFapLNVB-k3YycyCPFpG12sQ1qoGat9adff7ldYKWFVsItg/formResponse";
+  var F = { email: "entry.1164152394", apps: "entry.486372114", name: "entry.1057383942", device: "entry.532587490", consent: "entry.934527802" };
+  var CONSENT = "I'm 18 or older and agree to UltraROOM using my email only to invite me to testing";
+  var APPS = {
+    "Ultra Notes":  { group: "https://groups.google.com/g/ultranotes-testers",  play: "https://play.google.com/apps/testing/com.ultranotes.app" },
+    "Best Scanner": { group: "https://groups.google.com/g/bestscanner-testers", play: "https://play.google.com/apps/testing/com.bestscanner" }
+  };
+  var form = document.getElementById("joinForm");
+  if (!form || !window.fetch) return;
+  var shownAt = Date.now();
+  var $ = function (id) { return document.getElementById(id); };
+  var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  $("jEmail").addEventListener("input", function () { if (emailOk(this.value.trim())) $("fEmail").classList.remove("bad"); });
+  form.querySelectorAll("input[name=app]").forEach(function (c) { c.addEventListener("change", function () { $("fApps").classList.remove("bad"); }); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("jEmail").value.trim();
+    var apps = Array.prototype.map.call(form.querySelectorAll("input[name=app]:checked"), function (c) { return c.value; });
+    var ok = true;
+    $("jMsg").textContent = "";
+    if (!emailOk(email)) { $("fEmail").classList.add("bad"); ok = false; }
+    if (!apps.length) { $("fApps").classList.add("bad"); ok = false; }
+    if (!$("jConsent").checked) { $("jMsg").textContent = "Please tick the box to agree before sending."; ok = false; }
+    if (!ok) { var first = form.querySelector(".bad input") || $("jConsent"); first.focus(); return; }
+    // bots: the hidden field is filled, or the form was sent within 2 s of loading
+    if (form.website.value || Date.now() - shownAt < 2000) { done(email, apps); return; }
+
+    var body = new URLSearchParams();
+    body.append(F.email, email);
+    apps.forEach(function (a) { body.append(F.apps, a); });
+    if ($("jName").value.trim()) body.append(F.name, $("jName").value.trim());
+    if ($("jDevice").value.trim()) body.append(F.device, $("jDevice").value.trim());
+    body.append(F.consent, CONSENT);
+
+    var btn = $("jSend");
+    btn.disabled = true;
+    btn.lastChild.textContent = " Sending\u2026";
+    // Google Forms doesn't allow reading the reply from another site (no-cors), so success
+    // means the request reached Google; a network failure is the only error we can see.
+    fetch(FORM, { method: "POST", mode: "no-cors", body: body })
+      .then(function () { done(email, apps); })
+      .catch(function () {
+        $("jMsg").textContent = "Couldn't send. Check your connection and try again.";
+      })
+      .then(function () { btn.disabled = false; btn.lastChild.textContent = " Ask to join testing"; });
+  });
+
+  function done(email, apps) {
+    $("jAcct").textContent = email;
+    $("jSteps").innerHTML = apps.map(function (a) {
+      var l = APPS[a];
+      return '<div class="jstep"><h4>' + esc(a) + '</h4><ol>' +
+        '<li><a href="' + l.group + '" target="_blank" rel="noopener">Join the ' + esc(a) + ' tester group</a> and tap <b>Join group</b>.</li>' +
+        '<li><a href="' + l.play + '" target="_blank" rel="noopener">Open the Play invite</a> and tap <b>Become a tester</b>, then install from Google Play.</li>' +
+        '</ol></div>';
+    }).join("");
+    form.classList.add("sent");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("jAgain").addEventListener("click", function () {
+    form.reset();
+    shownAt = Date.now() - 2000;
+    form.classList.remove("sent");
+    $("jEmail").focus();
   });
 })();
 </script>
